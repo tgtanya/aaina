@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aaina — AI personal styling, one photo a day</title>
+<meta name="description" content="Aaina is an AI-powered personal styling service for Indian professional women. Send one outfit photo a day on WhatsApp, get one specific suggestion using clothes you already own. Currently in invite-only pilot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Work+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1D2440;        /* deep indigo-navy text */
+    --indigo:#2E3A8C;     /* textile indigo */
+    --marigold:#D99011;   /* haldi accent */
+    --page:#F4F5F8;       /* cool porcelain */
+    --muted:#62677A;
+    --line:#D9DCE5;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--page);color:var(--ink);
+    font-family:"Work Sans",system-ui,sans-serif;font-weight:300;
+    font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:660px;margin:0 auto;padding:0 24px}
+  a{color:var(--indigo)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--marigold);outline-offset:3px}
+
+  /* header */
+  header{padding:28px 0;border-bottom:1px solid var(--line)}
+  header .wrap{display:flex;justify-content:space-between;align-items:baseline}
+  .mark{font-family:Marcellus,serif;font-size:22px;letter-spacing:.06em}
+  .mark span{color:var(--marigold)}
+  .pill{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+  /* hero */
+  .hero{padding:96px 0 72px}
+  h1{
+    font-family:Marcellus,serif;font-weight:400;
+    font-size:clamp(34px,6vw,52px);line-height:1.15;letter-spacing:.005em;
+    max-width:14ch;
+  }
+  .hero p.lede{margin-top:26px;max-width:46ch;color:var(--muted);font-size:18px}
+
+  /* signature: the daily tweak, typographically */
+  .tweak{
+    margin:56px 0 0;padding:26px 28px;
+    border-left:3px solid var(--marigold);
+    background:#FFFFFF;border-radius:0 6px 6px 0;
+    font-size:16.5px;line-height:2.05;
+  }
+  .tweak .label{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:8px}
+  .tweak .out{position:relative;white-space:nowrap;color:var(--muted)}
+  .tweak .out::after{
+    content:"";position:absolute;left:0;right:0;top:52%;height:1.5px;background:var(--ink);
+    transform:scaleX(0);transform-origin:left;animation:strike .5s ease 1.4s forwards;
+  }
+  .tweak .in{color:var(--marigold);font-weight:500;opacity:0;animation:appear .5s ease 2s forwards}
+  .tweak .why{display:block;margin-top:6px;color:var(--muted);font-size:15px;font-style:italic;opacity:0;animation:appear .6s ease 2.7s forwards}
+  @keyframes strike{to{transform:scaleX(1)}}
+  @keyframes appear{to{opacity:1}}
+  @media (prefers-reduced-motion:reduce){
+    .tweak .out::after{animation:none;transform:scaleX(1)}
+    .tweak .in,.tweak .why{animation:none;opacity:1}
+  }
+
+  /* sections */
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  h2{font-family:Marcellus,serif;font-weight:400;font-size:26px;margin-bottom:28px}
+  .step{display:grid;grid-template-columns:44px 1fr;gap:0 18px;margin-bottom:26px}
+  .step .n{font-family:Marcellus,serif;color:var(--marigold);font-size:22px;line-height:1.5}
+  .step h3{font-weight:500;font-size:17px;margin-bottom:4px}
+  .step p{color:var(--muted);max-width:52ch}
+
+  .plain p{color:var(--muted);max-width:56ch;margin-bottom:14px}
+  .plain strong{color:var(--ink);font-weight:500}
+
+  /* contact + footer */
+  .contact a.button{
+    display:inline-block;margin-top:6px;padding:13px 26px;
+    background:var(--indigo);color:#fff;text-decoration:none;border-radius:4px;
+    font-weight:500;font-size:15.5px;letter-spacing:.02em;
+  }
+  .contact a.button:hover{background:var(--ink)}
+  footer{padding:44px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+  footer p{margin-bottom:6px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="mark">AAINA<span>.</span></div>
+    <div class="pill">Invite-only pilot · Bengaluru</div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <div class="hero">
+      <h1>One photo. One tweak. Every morning.</h1>
+      <p class="lede">Aaina is an AI-powered personal styling service for Indian professional
+      women. Send a mirror photo of today's outfit on WhatsApp — get back one specific
+      suggestion, built from clothes you already own.</p>
+
+      <div class="tweak" aria-label="Example of a daily styling suggestion">
+        <span class="label">This morning's tweak</span>
+        rust kurta · cream palazzo · <span class="out">black flats</span>
+        <span class="in">→ your tan block heels</span>
+        <span class="why">warm shoe, warm kurta — it ties the whole look together.</span>
+      </div>
+    </div>
+
+    <section aria-labelledby="how">
+      <h2 id="how">How the pilot works</h2>
+      <div class="step">
+        <div class="n">1</div>
+        <div><h3>A three-minute hello</h3>
+        <p>Six quick questions on WhatsApp — your week, your style words, anything you
+        prefer not to wear. No forms, no app, no account.</p></div>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <div><h3>One photo a day</h3>
+        <p>When you're dressed, send a mirror photo. Aaina quietly learns your wardrobe
+        from the photos themselves — you never have to catalogue a thing.</p></div>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <div><h3>One suggestion back</h3>
+        <p>Within minutes: a single, specific improvement using pieces you own, and the
+        reason it works — so your own eye gets sharper every day.</p></div>
+      </div>
+    </section>
+
+    <section class="plain" aria-labelledby="principles">
+      <h2 id="principles">What Aaina is — and isn't</h2>
+      <p><strong>It works with your wardrobe, not against it.</strong> The goal is more
+      from what you own, not another reason to buy. The pilot recommends nothing for sale.</p>
+      <p><strong>It never comments on your body.</strong> Suggestions are about garments,
+      colours, and proportion — and always in language that celebrates, never corrects.</p>
+      <p><strong>Your photos stay yours.</strong> Photos are processed to read the outfit
+      and are not stored. Everything is deleted on request, no questions asked.</p>
+      <p><strong>It's a pilot.</strong> Aaina is currently testing with a small invited
+      group in India. If it makes mornings easier, it grows from there.</p>
+    </section>
+
+    <section class="contact" aria-labelledby="contact">
+      <h2 id="contact">Get in touch</h2>
+      <p class="lede" style="color:var(--muted);margin-bottom:18px">Questions, feedback,
+      or interest in a future pilot cohort — write to us.</p>
+      <a class="button" href="mailto:YOUR-EMAIL@example.com">Email Aaina</a>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Aaina — AI personal styling · A sole proprietorship of YOUR-LEGAL-NAME, Bengaluru, India</p>
+    <p>Contact: YOUR-EMAIL@example.com</p>
+  </div>
+</footer>
+
+</body>
+</html>
